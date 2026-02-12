@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Al-Qur'an Hadis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+    .font-main {
+      font-family: 'Poppins', sans-serif;
+    }
+    .gradient-islamic {
+      background: linear-gradient(135deg, #0d4a3e 0%, #1a6b5a 50%, #0f5c4d 100%);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(13, 74, 62, 0.3);
+    }
+    .ayat-box {
+      background: linear-gradient(to right, rgba(255,215,0,0.1), rgba(255,215,0,0.05));
+      border-right: 4px solid #d4af37;
+    }
+    .geometric-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='none' stroke='%23d4af37' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #d4af37 0%, #f4e5b2 50%, #d4af37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    .mufradat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .hadis-container {
+      background: linear-gradient(to right, rgba(20, 184, 166, 0.05), rgba(34, 197, 94, 0.05));
+      border-left: 4px solid #14b8a6;
+      border-radius: 0.75rem;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-main bg-white">
+  <div id="app" class="h-full overflow-auto scroll-smooth"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-emerald-900/95 backdrop-blur-sm shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+     <div class="flex items-center justify-between"><a href="#" class="flex items-center gap-2 text-white hover:text-yellow-400 transition-colors"> <span class="text-2xl">📖</span> <span id="nav-title" class="font-semibold text-sm md:text-base">Al-Qur'an Hadis</span> </a>
+      <div class="hidden md:flex items-center gap-1"><a href="#bab1" class="px-3 py-1.5 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-all">Bab 1</a> <a href="#bab2" class="px-3 py-1.5 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-all">Bab 2</a> <a href="#bab3" class="px-3 py-1.5 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-all">Bab 3</a> <a href="#bab4" class="px-3 py-1.5 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-all">Bab 4</a>
+      </div><button onclick="toggleMobileMenu()" class="md:hidden text-white p-2">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden mt-3 pb-2 border-t border-white/20 pt-3">
+      <div class="flex flex-col gap-2"><a href="#bab1" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg">📌 Bab 1 - Kewajiban Berdakwah</a> <a href="#bab2" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg">📌 Bab 2 - Amar Ma'ruf Nahi Munkar</a> <a href="#bab3" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg">📌 Bab 3 - Demokrasi dalam Islam</a> <a href="#bab4" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-lg">📌 Bab 4 - Berlaku Adil &amp; Bersyukur</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="gradient-islamic geometric-pattern min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="relative z-10 text-center px-4 py-12 max-w-4xl mx-auto">
+     <div class="mb-6 animate-fadeInUp"><span class="text-6xl md:text-8xl">🕌</span>
+     </div>
+     <h1 id="main-title" class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 animate-fadeInUp" style="animation-delay: 0.2s">Media Pembelajaran<br><span class="gold-shimmer">Al-Qur'an Hadis</span></h1>
+     <p id="welcome-text" class="text-lg md:text-xl text-white/90 mb-8 animate-fadeInUp" style="animation-delay: 0.4s">Selamat datang di media pembelajaran interaktif untuk memahami<br class="hidden md:block">
+       ayat-ayat Al-Qur'an dan hadis Nabi dengan lengkap</p>
+     <div class="flex flex-wrap justify-center gap-4 animate-fadeInUp" style="animation-delay: 0.6s"><a href="#bab1" class="px-8 py-3 bg-yellow-500 hover:bg-yellow-400 text-emerald-900 font-semibold rounded-full transition-all hover:scale-105 shadow-lg inline-block"> Mulai Belajar 📚 </a> <a href="#daftar-isi" class="px-8 py-3 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-full transition-all border border-white/30 inline-block"> Lihat Daftar Isi </a>
+     </div>
+     <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-white/80 animate-fadeInUp" style="animation-delay: 0.8s">
+      <div class="bg-white/10 rounded-xl p-4">
+       <div class="text-2xl mb-1">
+        📖
+       </div>
+       <div class="text-sm font-medium">
+        4 Bab
+       </div>
+      </div>
+      <div class="bg-white/10 rounded-xl p-4">
+       <div class="text-2xl mb-1">
+        📜
+       </div>
+       <div class="text-sm font-medium">
+        11 Ayat
+       </div>
+      </div>
+      <div class="bg-white/10 rounded-xl p-4">
+       <div class="text-2xl mb-1">
+        🎙️
+       </div>
+       <div class="text-sm font-medium">
+        8 Hadis
+       </div>
+      </div>
+      <div class="bg-white/10 rounded-xl p-4">
+       <div class="text-2xl mb-1">
+        📚
+       </div>
+       <div class="text-sm font-medium">
+        Mufradat
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+     <svg class="w-8 h-8 text-white/60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+     </svg>
+    </div>
+   </section><!-- Daftar Isi -->
+   <section id="daftar-isi" class="py-16 bg-gradient-to-b from-emerald-50 to-white">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-12"><span class="text-sm font-semibold text-emerald-600 bg-emerald-100 px-4 py-1.5 rounded-full">DAFTAR ISI</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mt-4">Materi Pembelajaran</h2>
+      <p class="text-gray-600 mt-2">Pilih bab yang ingin dipelajari</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6"><a href="#bab1" class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-emerald-100 cursor-pointer">
+       <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+       <div class="p-6">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
+          📢
+         </div>
+         <div><span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">BAB 1</span>
+          <h3 class="text-xl font-bold text-gray-800 mt-1">Kewajiban Berdakwah</h3>
+          <p class="text-gray-500 text-sm mt-2">3 Ayat + 1 Hadis</p>
+         </div>
+        </div>
+       </div></a> <a href="#bab2" class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-blue-100 cursor-pointer">
+       <div class="h-2 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+       <div class="p-6">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
+          ⚖️
+         </div>
+         <div><span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">BAB 2</span>
+          <h3 class="text-xl font-bold text-gray-800 mt-1">Amar Ma'ruf Nahi Munkar</h3>
+          <p class="text-gray-500 text-sm mt-2">1 Ayat + 1 Hadis</p>
+         </div>
+        </div>
+       </div></a> <a href="#bab3" class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-purple-100 cursor-pointer">
+       <div class="h-2 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+       <div class="p-6">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
+          🤝
+         </div>
+         <div><span class="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">BAB 3</span>
+          <h3 class="text-xl font-bold text-gray-800 mt-1">Demokrasi dalam Islam</h3>
+          <p class="text-gray-500 text-sm mt-2">2 Ayat + 2 Hadis</p>
+         </div>
+        </div>
+       </div></a> <a href="#bab4" class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-amber-100 cursor-pointer">
+       <div class="h-2 bg-gradient-to-r from-amber-500 to-orange-500"></div>
+       <div class="p-6">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
+          🙏
+         </div>
+         <div><span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">BAB 4</span>
+          <h3 class="text-xl font-bold text-gray-800 mt-1">Berlaku Adil &amp; Bersyukur</h3>
+          <p class="text-gray-500 text-sm mt-2">4 Ayat + 2 Hadis</p>
+         </div>
+        </div>
+       </div></a>
+     </div>
+    </div>
+   </section><!-- BAB 1: Kewajiban Berdakwah -->
+   <section id="bab1" class="py-16 bg-gradient-to-b from-white to-emerald-50">
+    <div class="max-w-5xl mx-auto px-4">
+     <div class="text-center mb-12"><span class="text-sm font-semibold text-white bg-emerald-600 px-4 py-1.5 rounded-full">BAB 1</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mt-4">📢 Kewajiban Berdakwah</h2>
+      <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Memahami kewajiban menyampaikan kebenaran dengan hikmah dan pelajaran yang baik</p>
+     </div><!-- Ayat 1: An-Nahl 125 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-emerald-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 font-bold">1</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. An-Nahl Ayat 125</h3>
+        <p class="text-sm text-gray-500">Metode Dakwah yang Benar</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ وَجَٰدِلْهُم بِٱلَّتِي هِيَ أَحْسَنُ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ</p>
+      </div>
+      <div class="bg-emerald-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-emerald-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Serulah (manusia) kepada jalan Tuhanmu dengan hikmah dan pengajaran yang baik, dan berdebatlah dengan mereka dengan cara yang baik. Sesungguhnya Tuhanmu, Dialah yang lebih mengetahui siapa yang sesat dari jalan-Nya dan Dialah yang lebih mengetahui siapa yang mendapat petunjuk."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-teal-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-teal-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun saat Nabi Muhammad ﷺ menghadapi penolakan keras dari kaum musyrik Quraisy. Mereka sering mengejek, mengolok-olok, dan bahkan melakukan kekerasan terhadap Nabi dan sahabatnya. Kondisi ini membuat Nabi ingin mengubah mereka dengan cara yang lebih tegas. Allah menurunkan ayat ini untuk mengajarkan bahwa <strong>dakwah harus dilakukan dengan hikmah (kebijaksanaan), nasihat yang baik, dan debat dengan cara terbaik</strong> - bukan dengan kekerasan.</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Hikmah &amp; Pelajaran:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span> Dakwah harus dilakukan dengan <strong>hikmah</strong> (kebijaksanaan)</li>
+        <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span> Memberikan <strong>mau'izhah hasanah</strong> (nasihat yang baik)</li>
+        <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span> Berdiskusi dengan cara <strong>terbaik</strong>, bukan dengan kekerasan</li>
+       </ul>
+      </div><!-- Mufradat An-Nahl 125 -->
+      <div class="bg-gradient-to-r from-emerald-100 to-teal-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-emerald-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-emerald-700 font-semibold" dir="rtl">ٱدْعُ</p>
+         <p class="text-xs text-gray-500 mt-1">Ad'u</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mengajak, menyeru</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-emerald-700 font-semibold" dir="rtl">بِٱلْحِكْمَة</p>
+         <p class="text-xs text-gray-500 mt-1">Bil-hikmat</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dengan kebijaksanaan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-emerald-700 font-semibold" dir="rtl">ٱلْمَوْعِظَة</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Mau'idzah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Nasihat yang baik</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-emerald-700 font-semibold" dir="rtl">جَٰدِلْهُم</p>
+         <p class="text-xs text-gray-500 mt-1">Jadilhum</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Berdebat/berdiskusi</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-emerald-700 font-semibold" dir="rtl">ٱلْحَسَنَة</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Hasanah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Yang baik, kebaikan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-emerald-700 font-semibold" dir="rtl">ضَلَّ</p>
+         <p class="text-xs text-gray-500 mt-1">Dholla</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Tersesat, salah jalan</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Ayat 2: Asy-Syu'ara 214-216 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-teal-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-bold">2</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. Asy-Syu'ara Ayat 214-216</h3>
+        <p class="text-sm text-gray-500">Dakwah Dimulai dari Keluarga Terdekat</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800 mb-4" dir="rtl">وَأَنذِرْ عَشِيرَتَكَ ٱلْأَقْرَبِينَ</p>
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800 mb-4" dir="rtl">وَٱخْفِضْ جَنَاحَكَ لِمَنِ ٱتَّبَعَكَ مِنَ ٱلْمُؤْمِنِينَ</p>
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">فَإِن عَصَوْكَ فَقُلْ إِنِّي بَرِيءٌ مِّمَّا تَعْمَلُونَ</p>
+      </div>
+      <div class="bg-teal-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-teal-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(214)</strong> "Dan berilah peringatan kepada kerabat-kerabatmu yang terdekat."</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(215)</strong> "Dan rendahkanlah dirimu terhadap orang-orang yang mengikutimu, yaitu orang-orang yang beriman."</p>
+       <p class="text-gray-700 italic text-sm"><strong>(216)</strong> "Kemudian jika mereka mendurhakaimu, maka katakanlah, 'Sesungguhnya aku tidak bertanggung jawab terhadap apa yang kamu kerjakan.'"</p>
+      </div>
+      <div class="bg-sky-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-sky-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun ketika Allah memerintahkan Nabi Muhammad untuk menyiarkan Islam secara terbuka kepada keluarganya terlebih dahulu. Nabi diminta bersikap lembut dan tawadhu' kepada para pengikutnya meskipun beliau adalah pemimpin. Ayat 216 mengajarkan bahwa jika ada yang menolak dakwah, maka tidak ada kewajiban untuk memaksakan, tetapi harus tetap menyampaikan dengan penuh tanggung jawab kepada Allah.</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Hikmah &amp; Pelajaran:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-teal-500">✓</span> Dakwah dimulai dari <strong>keluarga terdekat</strong></li>
+        <li class="flex items-start gap-2"><span class="text-teal-500">✓</span> Bersikap <strong>rendah hati</strong> kepada sesama mukmin</li>
+        <li class="flex items-start gap-2"><span class="text-teal-500">✓</span> Tidak memaksakan kehendak, <strong>menyerahkan hasil kepada Allah</strong></li>
+       </ul>
+      </div><!-- Mufradat Asy-Syu'ara 214-216 -->
+      <div class="bg-gradient-to-r from-cyan-100 to-sky-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-cyan-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-cyan-700 font-semibold" dir="rtl">أَنذِرْ</p>
+         <p class="text-xs text-gray-500 mt-1">Andzir</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Beri peringatan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-cyan-700 font-semibold" dir="rtl">عَشِيرَة</p>
+         <p class="text-xs text-gray-500 mt-1">'Asyirah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kerabat, keluarga luas</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-cyan-700 font-semibold" dir="rtl">ٱخْفِضْ</p>
+         <p class="text-xs text-gray-500 mt-1">Ikhfidh</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Rendahkan, turunkan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-cyan-700 font-semibold" dir="rtl">جَنَاح</p>
+         <p class="text-xs text-gray-500 mt-1">Janah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Sayap (lambang kerendahan hati)</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-cyan-700 font-semibold" dir="rtl">عَصَوْكَ</p>
+         <p class="text-xs text-gray-500 mt-1">Asouk</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mendurhakaimu, tidak menuruti</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-cyan-700 font-semibold" dir="rtl">بَرِيء</p>
+         <p class="text-xs text-gray-500 mt-1">Bari'</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Lepas dari tanggung jawab</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Ayat 3: Al-Hijr 94-96 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-cyan-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-cyan-100 rounded-full flex items-center justify-center text-cyan-600 font-bold">3</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. Al-Hijr Ayat 94-96</h3>
+        <p class="text-sm text-gray-500">Perintah Menyampaikan Dakwah dengan Tegas</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800 mb-4" dir="rtl">فَٱصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ ٱلْمُشْرِكِينَ</p>
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800 mb-4" dir="rtl">إِنَّا كَفَيْنَاكَ ٱلْمُسْتَهْزِئِينَ</p>
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">ٱلَّذِينَ يَجْعَلُونَ مَعَ اللَّهِ إِلَٰهًا آخَرَ ۚ فَسَوْفَ يَعْلَمُونَ</p>
+      </div>
+      <div class="bg-cyan-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-cyan-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(94)</strong> "Maka sampaikanlah olehmu secara terang-terangan segala apa yang diperintahkan (kepadamu) dan berpalinglah dari orang-orang yang musyrik."</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(95)</strong> "Sesungguhnya Kami memelihara kamu dari (kejahatan) orang-orang yang memperolok-olokkan (kamu)."</p>
+       <p class="text-gray-700 italic text-sm"><strong>(96)</strong> "(Yaitu) orang-orang yang menjadikan tuhan yang lain di samping Allah; maka mereka kelak akan mengetahui (akibatnya)."</p>
+      </div>
+      <div class="bg-lime-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-lime-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun ketika Nabi Muhammad dan sahabatnya mengalami penganiayaan yang sangat berat dari kaum musyrik Quraisy. Dalam kondisi sulit ini, Allah menurunkan ayat ini untuk memberikan keberanian kepada Nabi agar <strong>terus menyebarkan Islam secara terang-terangan tanpa takut</strong>. Ayat 95 adalah jaminan dari Allah bahwa Nabi akan dilindungi dari mereka yang memperolok-olok.</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Hikmah &amp; Pelajaran:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-cyan-500">✓</span> Perintah berdakwah secara <strong>terang-terangan</strong></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-500">✓</span> Allah menjamin <strong>perlindungan</strong> bagi para dai</li>
+        <li class="flex items-start gap-2"><span class="text-cyan-500">✓</span> Tidak perlu takut pada <strong>cemoohan orang</strong></li>
+       </ul>
+      </div><!-- Mufradat Al-Hijr 94-96 -->
+      <div class="bg-gradient-to-r from-blue-100 to-cyan-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-blue-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">ٱصْدَعْ</p>
+         <p class="text-xs text-gray-500 mt-1">Isda'</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Umumkan, nyatakan terang-terangan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">أَعْرِضْ</p>
+         <p class="text-xs text-gray-500 mt-1">A'ridh</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Palingkan, hindari, abaikan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">كَفَيْنَاكَ</p>
+         <p class="text-xs text-gray-500 mt-1">Kafinaak</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kami cukupkan, lindungi</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">ٱلْمُسْتَهْزِئِينَ</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Mustahzi'in</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mereka yang mengejek/mencemooh</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">مُشْرِكِينَ</p>
+         <p class="text-xs text-gray-500 mt-1">Musyrikiin</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Orang-orang yang menyekutukan Allah</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">إِلَٰهًا</p>
+         <p class="text-xs text-gray-500 mt-1">Ilahan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Tuhan, dewa</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- HADIS BAB 1: Muslim 4831 -->
+     <div class="hadis-container rounded-xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center text-2xl">
+        🎙️
+       </div>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">Hadis Riwayat Muslim No. 4831</h3>
+        <p class="text-sm text-gray-500">Perintah Berdakwah dengan Lembut dan Penuh Rahmat</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-teal-50 to-green-50 rounded-xl p-5 mb-4 border-l-4 border-teal-500">
+       <p class="text-xs text-teal-600 font-semibold mb-2">📖 Teks Hadis (dengan Harakat):</p>
+       <p class="font-arabic text-xl md:text-2xl text-right leading-loose text-gray-800" dir="rtl">يَا أَيُّهَا ٱلنَّاسُ إِنَّ اللَّهَ بَعَثَنِي رَاحِمًا وَمُؤَدِّبًا وَلَمْ يَبْعَثْنِي عَسِفًا وَلَا غَلِيظًا</p>
+       <p class="text-xs text-gray-500 mt-2 italic">Riwayat Muslim dari Jundub bin Abdullah</p>
+      </div>
+      <div class="bg-teal-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-teal-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Wahai manusia! Sesungguhnya Allah telah mengutus saya sebagai pemberi rahmat dan pembina, bukan sebagai orang yang keras dan kasar."</p>
+      </div>
+      <div class="bg-green-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-green-700 mb-2">📜 Penjelasan &amp; Konteks Hadis:</p>
+       <p class="text-gray-700 text-sm leading-relaxed mb-3">Hadis ini menunjukkan bahwa Nabi Muhammad ﷺ diutus dengan dua tugas utama: <strong>sebagai pemberi rahmat dan pembina (mu'addib)</strong>. Dakwah harus dilakukan dengan penuh kasih sayang kepada umat, bukan dengan cara yang keras, kasar, atau memaksa. Hadis ini memperkuat konsep yang telah dijelaskan dalam surah An-Nahl 125 tentang metode dakwah yang bijaksana dan lembut.</p>
+       <div class="bg-white rounded-lg p-3 border-l-2 border-green-500">
+        <p class="text-xs text-gray-600"><strong>📌 Makna Kunci:</strong> Dakwah adalah tugas mulia yang memerlukan karakter lembut, penuh rahmat, dan mendidik dengan penuh kebijaksanaan.</p>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Aplikasi Praktis:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Berdakwah dengan <strong>lemah lembut dan penuh kasih sayang</strong></li>
+        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Menghindari <strong>sikap keras dan kasar</strong> dalam berdakwah</li>
+        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Fokus pada <strong>pendidikan dan pembinaan</strong> umat</li>
+       </ul>
+      </div><!-- Mufradat Muslim 4831 -->
+      <div class="bg-gradient-to-r from-green-100 to-lime-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-green-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-green-700 font-semibold" dir="rtl">بَعَثَنِي</p>
+         <p class="text-xs text-gray-500 mt-1">Ba'atsnii</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mengutus saya</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-green-700 font-semibold" dir="rtl">رَاحِمًا</p>
+         <p class="text-xs text-gray-500 mt-1">Rahiman</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Pemberi rahmat, penuh kasih sayang</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-green-700 font-semibold" dir="rtl">مُؤَدِّبًا</p>
+         <p class="text-xs text-gray-500 mt-1">Mu'adiban</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Pembina, pendidik</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-green-700 font-semibold" dir="rtl">عَسِفًا</p>
+         <p class="text-xs text-gray-500 mt-1">Asfan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Zalim, penindas</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-green-700 font-semibold" dir="rtl">غَلِيظًا</p>
+         <p class="text-xs text-gray-500 mt-1">Ghalizhan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Keras, kasar, berat</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-green-700 font-semibold" dir="rtl">رَحْمَة</p>
+         <p class="text-xs text-gray-500 mt-1">Rahmah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Rahmat, belas kasihan</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- BAB 2: Amar Ma'ruf Nahi Munkar -->
+   <section id="bab2" class="py-16 bg-gradient-to-b from-emerald-50 to-blue-50">
+    <div class="max-w-5xl mx-auto px-4">
+     <div class="text-center mb-12"><span class="text-sm font-semibold text-white bg-blue-600 px-4 py-1.5 rounded-full">BAB 2</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mt-4">⚖️ Amar Ma'ruf Nahi Munkar</h2>
+      <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Menyeru kepada kebaikan dan mencegah kemungkaran</p>
+     </div><!-- Ayat: Ali Imran 104 -->
+     <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border-t-4 border-blue-500">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-2xl">
+        📜
+       </div>
+       <div>
+        <h3 class="font-bold text-xl text-gray-800">QS. Ali Imran Ayat 104</h3>
+        <p class="text-sm text-gray-500">Dasar Perintah Amar Ma'ruf Nahi Munkar</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-r-4 border-blue-500">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">وَلْتَكُن مِّنكُمْ أُمَّةٌ يَدْعُونَ إِلَى ٱلْخَيْرِ وَيَأْمُرُونَ بِٱلْمَعْرُوفِ وَيَنْهَوْنَ عَنِ ٱلْمُنكَرِ ۚ وَأُولَٰئِكَ هُمُ ٱلْمُفْلِحُونَ</p>
+      </div>
+      <div class="bg-blue-50 rounded-xl p-5 mb-6">
+       <p class="text-sm font-semibold text-blue-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic text-lg">"Dan hendaklah ada di antara kamu segolongan umat yang menyeru kepada kebaikan, menyuruh kepada yang makruf dan mencegah dari yang mungkar; merekalah orang-orang yang beruntung."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-indigo-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-indigo-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun untuk memberikan perintah kepada umat Muslim agar memiliki kelompok khusus yang bertugas untuk menyerukan kebaikan dan melarang kemungkaran. Ayat ini menekankan bahwa <strong>tanggung jawab Amar Ma'ruf Nahi Munkar adalah tanggung jawab kolektif umat Islam</strong>, bukan hanya tugas pemimpin atau ulama. Setidaknya harus ada sekelompok orang dari umat yang siap melaksanakan kewajiban ini.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+       <div class="bg-green-50 rounded-xl p-4">
+        <p class="text-sm font-semibold text-green-700 mb-2">✅ Amar Ma'ruf (Menyeru Kebaikan)</p>
+        <ul class="text-gray-700 text-sm space-y-1">
+         <li>• Mengajak shalat berjamaah</li>
+         <li>• Menyebarkan ilmu bermanfaat</li>
+         <li>• Membantu sesama yang membutuhkan</li>
+        </ul>
+       </div>
+       <div class="bg-red-50 rounded-xl p-4">
+        <p class="text-sm font-semibold text-red-700 mb-2">🚫 Nahi Munkar (Mencegah Kemungkaran)</p>
+        <ul class="text-gray-700 text-sm space-y-1">
+         <li>• Mencegah perbuatan maksiat</li>
+         <li>• Mengingatkan dari ghibah/fitnah</li>
+         <li>• Menolak ketidakadilan</li>
+        </ul>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-6">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Hikmah &amp; Pelajaran:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-blue-500">✓</span> <strong>Tanggung jawab kolektif</strong> seluruh umat</li>
+        <li class="flex items-start gap-2"><span class="text-blue-500">✓</span> Amar ma'ruf dan nahi munkar membawa <strong>keberuntungan</strong></li>
+       </ul>
+      </div><!-- Mufradat Ali Imran 104 -->
+      <div class="bg-gradient-to-r from-blue-100 to-indigo-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-blue-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">أُمَّة</p>
+         <p class="text-xs text-gray-500 mt-1">Ummah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Umat, kelompok, komunitas</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">يَدْعُونَ</p>
+         <p class="text-xs text-gray-500 mt-1">Yad'un</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Menyeru, mengajak</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">ٱلْخَيْرِ</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Khair</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kebaikan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">ٱلْمَعْرُوف</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Ma'ruf</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Yang baik, yang diketahui kebaikannya</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">ٱلْمُنكَرِ</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Munkar</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Yang buruk, yang diketahui kejelekannya</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-blue-700 font-semibold" dir="rtl">ٱلْمُفْلِحُونَ</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Muflihun</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Yang beruntung, yang sukses</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- HADIS BAB 2: Muslim 70 -->
+     <div class="hadis-container rounded-xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-2xl">
+        🎙️
+       </div>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">Hadis Riwayat Muslim No. 70</h3>
+        <p class="text-sm text-gray-500">Amar Ma'ruf Nahi Munkar adalah Kewajiban</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl p-5 mb-4 border-l-4 border-indigo-500">
+       <p class="text-xs text-indigo-600 font-semibold mb-2">📖 Teks Hadis (dengan Harakat):</p>
+       <p class="font-arabic text-xl md:text-2xl text-right leading-loose text-gray-800" dir="rtl">مَنْ رَأَىٰ مِنْكُمْ مُنكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ فَإِن لَّمْ يَسْتَطِعْ فَبِلِسَانِهِ فَإِن لَّمْ يَسْتَطِعْ فَبِقَلْبِهِ وَذَٰلِكَ أَضْعَفُ ٱلْإِيمَانِ</p>
+       <p class="text-xs text-gray-500 mt-2 italic">Riwayat Muslim dari Abu Sa'id Al-Khudri</p>
+      </div>
+      <div class="bg-indigo-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-indigo-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Barangsiapa di antara kamu melihat kemungkaran, maka hendaklah dia mengubahnya dengan tangannya (kekuatannya). Jika dia tidak mampu, maka dengan lisannya (perkataannya). Jika dia tidak mampu juga, maka dengan hatinya (dengan tidak suka). Dan yang paling lemah adalah yang terakhir ini."</p>
+      </div>
+      <div class="bg-blue-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-blue-700 mb-2">📜 Penjelasan &amp; Konteks Hadis:</p>
+       <p class="text-gray-700 text-sm leading-relaxed mb-3">Hadis ini menjelaskan tingkatan-tingkatan dalam melaksanakan amar ma'ruf nahi munkar sesuai dengan kemampuan masing-masing orang. <strong>Tingkat pertama (dengan tangan)</strong> adalah bagi mereka yang memiliki kewenangan/kekuasaan untuk mengubah kemungkaran secara langsung, seperti pemimpin atau ayah di rumah. <strong>Tingkat kedua (dengan lisan)</strong> adalah memberikan nasihat, mengingatkan, atau menjelaskan kepada orang yang berbuat salah. <strong>Tingkat ketiga (dengan hati)</strong> adalah minimal membenci dalam hati perbuatan munkar tersebut, walaupun tidak mampu mengubahnya dengan tangan atau lisan.</p>
+       <div class="bg-white rounded-lg p-3 border-l-2 border-blue-500">
+        <p class="text-xs text-gray-600"><strong>📌 Makna Kunci:</strong> Setiap muslim memiliki tanggung jawab untuk mencegah kemungkaran sesuai dengan kemampuannya masing-masing, minimal dengan membencinya di dalam hati.</p>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Aplikasi Praktis:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-indigo-500">✓</span> Ubah kemungkaran <strong>dengan tangan jika memiliki kekuasaan</strong></li>
+        <li class="flex items-start gap-2"><span class="text-indigo-500">✓</span> Jika tidak mampu, berikan <strong>nasihat dengan kata-kata yang baik</strong></li>
+        <li class="flex items-start gap-2"><span class="text-indigo-500">✓</span> Minimal <strong>benci kemungkaran di dalam hati</strong></li>
+       </ul>
+      </div><!-- Mufradat Muslim 70 -->
+      <div class="bg-gradient-to-r from-indigo-100 to-purple-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-indigo-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-indigo-700 font-semibold" dir="rtl">رَأَىٰ</p>
+         <p class="text-xs text-gray-500 mt-1">Ra'a</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Melihat, menyaksikan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-indigo-700 font-semibold" dir="rtl">يُغَيِّرْهُ</p>
+         <p class="text-xs text-gray-500 mt-1">Yughayyiruh</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mengubahnya, mengganti</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-indigo-700 font-semibold" dir="rtl">بِيَدِهِ</p>
+         <p class="text-xs text-gray-500 mt-1">Biyadih</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dengan tangannya, dengan kekuatannya</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-indigo-700 font-semibold" dir="rtl">بِلِسَانِهِ</p>
+         <p class="text-xs text-gray-500 mt-1">Bilisanuh</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dengan lisannya, kata-katanya</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-indigo-700 font-semibold" dir="rtl">بِقَلْبِهِ</p>
+         <p class="text-xs text-gray-500 mt-1">Biqalbih</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dengan hatinya, dengan perasaannya</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-indigo-700 font-semibold" dir="rtl">ٱلْإِيمَان</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Iman</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Iman, keyakinan</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- BAB 3: Demokrasi dalam Islam -->
+   <section id="bab3" class="py-16 bg-gradient-to-b from-blue-50 to-purple-50">
+    <div class="max-w-5xl mx-auto px-4">
+     <div class="text-center mb-12"><span class="text-sm font-semibold text-white bg-purple-600 px-4 py-1.5 rounded-full">BAB 3</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-purple-900 mt-4">🤝 Demokrasi dalam Islam</h2>
+      <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Konsep musyawarah dan pengambilan keputusan bersama</p>
+     </div><!-- Ayat 1: Ali Imran 159 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-purple-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold">1</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. Ali Imran Ayat 159</h3>
+        <p class="text-sm text-gray-500">Perintah Bermusyawarah</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4 bg-gradient-to-r from-purple-50 to-pink-50 border-r-4 border-purple-500">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ ۚ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِي ٱلْأَمْرِ ۚ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ ۗ إِنَّ اللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ</p>
+      </div>
+      <div class="bg-purple-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Maka berkat rahmat Allah engkau (Muhammad) berlaku lemah lembut terhadap mereka. Sekiranya engkau bersikap keras dan berhati kasar, tentulah mereka menjauhkan diri dari sekitarmu. Karena itu maafkanlah mereka dan mohonkanlah ampunan untuk mereka, dan <strong>bermusyawarahlah dengan mereka dalam urusan itu</strong>. Kemudian, apabila engkau telah membulatkan tekad, maka bertawakallah kepada Allah. Sungguh, Allah mencintai orang-orang yang bertawakal."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-fuchsia-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-fuchsia-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun setelah peristiwa Uhud, ketika strategi pewar yang ditetapkan Nabi tidak berjalan sesuai rencana dan menyebabkan kekalahan. Ayat ini mengajarkan bahwa pemimpin tidak boleh bersikap otoriter, tetapi harus mendengarkan masukan dari orang-orang yang dipercaya meskipun tetap menanggung tanggung jawab pengambilan keputusan akhir.</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Hikmah &amp; Pelajaran:</p>
+       <p class="text-gray-700 text-sm">Pemimpin harus bermusyawarah, mendengarkan masukan, dan tetap menanggung tanggung jawab keputusan akhir.</p>
+      </div><!-- Mufradat Ali Imran 159 -->
+      <div class="bg-gradient-to-r from-purple-100 to-fuchsia-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-purple-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">لِنتَ</p>
+         <p class="text-xs text-gray-500 mt-1">Linta</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Lemah lembut, halus</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">فَظًّا</p>
+         <p class="text-xs text-gray-500 mt-1">Fadzzan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kasar, keras</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">غَلِيظَ ٱلْقَلْبِ</p>
+         <p class="text-xs text-gray-500 mt-1">Ghaliz Al-Qalb</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Berhati keras, tak punya kasih sayang</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">ٱنفَضُّوا</p>
+         <p class="text-xs text-gray-500 mt-1">Infaddu</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Tersebar, pergi meninggalkan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">شَاوِرْهُم</p>
+         <p class="text-xs text-gray-500 mt-1">Shawirhum</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Bermusyawarah dengan mereka</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">عَزَمْتَ</p>
+         <p class="text-xs text-gray-500 mt-1">Azamta</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Telah membulatkan tekad</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Ayat 2: Asy-Syura 38 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-fuchsia-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-fuchsia-100 rounded-full flex items-center justify-center text-fuchsia-600 font-bold">2</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. Asy-Syura Ayat 38</h3>
+        <p class="text-sm text-gray-500">Ciri Orang Beriman</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4 bg-gradient-to-r from-fuchsia-50 to-rose-50 border-r-4 border-fuchsia-500">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">وَٱلَّذِينَ ٱسْتَجَابُوا لِرَبِّهِمْ وَأَقَامُوا ٱلصَّلَاةَ ۖ وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ ۖ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ</p>
+      </div>
+      <div class="bg-fuchsia-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-fuchsia-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Dan (bagi) orang-orang yang menerima (mematuhi) seruan Tuhan dan melaksanakan shalat, sedang <strong>urusan mereka (diputuskan) dengan musyawarah antara mereka</strong>; dan mereka menginfakkan sebagian dari rezeki yang Kami berikan kepada mereka."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-rose-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-rose-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun untuk mendeskripsikan ciri-ciri orang-orang yang benar-benar beriman dan akan masuk surga. Diantara ciri-ciri tersebut adalah bahwa mereka <strong>mengambil keputusan dengan musyawarah</strong>. Ini menunjukkan bahwa konsep demokrasi dan partisipasi dalam pengambilan keputusan adalah bagian integral dari nilai-nilai Islam.</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Hikmah &amp; Pelajaran:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-purple-500">✓</span> Musyawarah adalah <strong>ciri orang beriman</strong></li>
+        <li class="flex items-start gap-2"><span class="text-purple-500">✓</span> Pengambilan keputusan harus <strong>kolektif dan partisipatif</strong></li>
+       </ul>
+      </div><!-- Mufradat Asy-Syura 38 -->
+      <div class="bg-gradient-to-r from-fuchsia-100 to-rose-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-fuchsia-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-fuchsia-700 font-semibold" dir="rtl">ٱسْتَجَابُوا</p>
+         <p class="text-xs text-gray-500 mt-1">Istajabuu</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Menerima, mematuhi, merespons</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-fuchsia-700 font-semibold" dir="rtl">أَقَامُوا</p>
+         <p class="text-xs text-gray-500 mt-1">Aqamuu</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mendirikan, melaksanakan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-fuchsia-700 font-semibold" dir="rtl">شُورَىٰ</p>
+         <p class="text-xs text-gray-500 mt-1">Syura</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Musyawarah, konsultasi</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-fuchsia-700 font-semibold" dir="rtl">رَزَقْنَاهُمْ</p>
+         <p class="text-xs text-gray-500 mt-1">Razaqnahum</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kami rezekikan kepada mereka</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-fuchsia-700 font-semibold" dir="rtl">يُنفِقُونَ</p>
+         <p class="text-xs text-gray-500 mt-1">Yunfiquun</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mereka menginafkkan, mengeluarkan</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- HADIS BAB 3A: Muslim 3447 -->
+     <div class="hadis-container rounded-xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-2xl">
+        🎙️
+       </div>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">Hadis Riwayat Muslim No. 3447</h3>
+        <p class="text-sm text-gray-500">Musyawarah dalam Menentukan Pemimpin</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-pink-50 to-rose-50 rounded-xl p-5 mb-4 border-l-4 border-pink-500">
+       <p class="text-xs text-pink-600 font-semibold mb-2">📖 Teks Hadis (dengan Harakat):</p>
+       <p class="font-arabic text-xl md:text-2xl text-right leading-loose text-gray-800" dir="rtl">خِيَارُ أَئِمَّتِكُمُ ٱلَّذِينَ تُحِبُّونَهُمْ وَيُحِبُّونَكُمْ وَتَدْعُونَ لَهُمْ وَيَدْعُونَ لَكُمْ</p>
+       <p class="text-xs text-gray-500 mt-2 italic">Riwayat Muslim dari Ayyash bin Abi Rabia</p>
+      </div>
+      <div class="bg-pink-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-pink-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Sebaik-baik pemimpin kalian adalah mereka yang kalian cintai dan mereka mencintai kalian, kalian berdoa untuk mereka dan mereka berdoa untuk kalian."</p>
+      </div>
+      <div class="bg-rose-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-rose-700 mb-2">📜 Penjelasan &amp; Konteks Hadis:</p>
+       <p class="text-gray-700 text-sm leading-relaxed mb-3">Hadis ini menguraikan kriteria pemimpin yang baik menurut Islam. Hadis ini menunjukkan bahwa <strong>hubungan antara pemimpin dan rakyat harus didasarkan pada saling cinta, saling doa, dan kepercayaan</strong>. Tidak boleh ada pemimpin yang menindas atau mengabaikan kesejahteraan rakyatnya. Hal ini sejalan dengan konsep musyawarah bahwa rakyat memiliki hak untuk memilih pemimpin yang mereka percayai dan cintai.</p>
+       <div class="bg-white rounded-lg p-3 border-l-2 border-rose-500">
+        <p class="text-xs text-gray-600"><strong>📌 Makna Kunci:</strong> Pemimpin yang baik adalah mereka yang memiliki hubungan baik dengan rakyat, saling cinta dan saling mendoakan, mencerminkan konsep musyawarah dan keterlibatan rakyat.</p>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Aplikasi Praktis:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-pink-500">✓</span> Memilih pemimpin berdasarkan <strong>kepercayaan dan cinta</strong></li>
+        <li class="flex items-start gap-2"><span class="text-pink-500">✓</span> Pemimpin yang <strong>mengayomi dan peduli rakyat</strong></li>
+        <li class="flex items-start gap-2"><span class="text-pink-500">✓</span> Ada hubungan <strong>saling doa antara pemimpin dan rakyat</strong></li>
+       </ul>
+      </div><!-- Mufradat Muslim 3447 -->
+      <div class="bg-gradient-to-r from-pink-100 to-red-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-pink-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-pink-700 font-semibold" dir="rtl">خِيَار</p>
+         <p class="text-xs text-gray-500 mt-1">Khiyar</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Sebaik-baik, pilihan terbaik</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-pink-700 font-semibold" dir="rtl">أَئِمَّة</p>
+         <p class="text-xs text-gray-500 mt-1">A'immah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Pemimpin, imam</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-pink-700 font-semibold" dir="rtl">تُحِبُّونَ</p>
+         <p class="text-xs text-gray-500 mt-1">Tuhibbun</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kalian mencintai</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-pink-700 font-semibold" dir="rtl">تَدْعُونَ</p>
+         <p class="text-xs text-gray-500 mt-1">Tad'un</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kalian berdoa</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- HADIS BAB 3B: Bukhari 57 -->
+     <div class="hadis-container rounded-xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-2xl">
+        🎙️
+       </div>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">Hadis Riwayat Bukhari No. 57</h3>
+        <p class="text-sm text-gray-500">Tanggung Jawab Melaksanakan Amanah</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-5 mb-4 border-l-4 border-purple-500">
+       <p class="text-xs text-purple-600 font-semibold mb-2">📖 Teks Hadis (dengan Harakat):</p>
+       <p class="font-arabic text-xl md:text-2xl text-right leading-loose text-gray-800" dir="rtl">كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ ٱلْإِمَامُ رَاعٍ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ وَٱلرَّجُلُ رَاعٍ فِي أَهْلِهِ وَهُوَ مَسْئُولٌ عَنْ رَعِيَّتِهِ</p>
+       <p class="text-xs text-gray-500 mt-2 italic">Riwayat Bukhari dari Abdullah bin Umar</p>
+      </div>
+      <div class="bg-purple-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Semuanya kalian adalah pemimpin, dan semuanya akan dimintai pertanggungjawaban atas apa yang dipimpinnya. Seorang pemimpin (imam) adalah pemimpin dan akan dimintai pertanggungjawaban tentang rakyatnya, dan seorang laki-laki adalah pemimpin dalam keluarganya dan akan dimintai pertanggungjawaban tentang keluarganya..."</p>
+      </div>
+      <div class="bg-indigo-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-indigo-700 mb-2">📜 Penjelasan &amp; Konteks Hadis:</p>
+       <p class="text-gray-700 text-sm leading-relaxed mb-3">Hadis ini adalah hadis yang sangat penting tentang tanggung jawab dan amanah. Nabi mengajarkan bahwa <strong>setiap orang memiliki amanah sesuai dengan posisi mereka</strong>. Pemimpin negara bertanggung jawab atas kesejahteraan rakyatnya, ayah bertanggung jawab atas keluarganya, dan seterusnya. Hadis ini menunjukkan bahwa kepemimpinan adalah amanah berat yang akan dimintai pertanggungjawaban di hadapan Allah. Ini menegaskan bahwa dalam Islam, <strong>setiap pemimpin harus memahami bahwa mereka akan diminta pertanggungjawaban atas apa yang dipimpinnya</strong>.</p>
+       <div class="bg-white rounded-lg p-3 border-l-2 border-indigo-500">
+        <p class="text-xs text-gray-600"><strong>📌 Makna Kunci:</strong> Setiap pemimpin memiliki amanah untuk mengurus yang dipimpinnya dengan baik dan akan dimintai pertanggungjawaban di hadapan Allah.</p>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Aplikasi Praktis:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-purple-500">✓</span> Pemimpin harus memahami <strong>tanggung jawab amanah</strong> mereka</li>
+        <li class="flex items-start gap-2"><span class="text-purple-500">✓</span> Setiap pemimpin akan <strong>dimintai pertanggungjawaban</strong> di akhirat</li>
+        <li class="flex items-start gap-2"><span class="text-purple-500">✓</span> Amanah berlaku di semua level, dari negara hingga keluarga</li>
+       </ul>
+      </div><!-- Mufradat Bukhari 57 -->
+      <div class="bg-gradient-to-r from-purple-100 to-violet-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-purple-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">رَاعٍ</p>
+         <p class="text-xs text-gray-500 mt-1">Ra'i</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Pemimpin, pengurus, penggembala</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">مَسْئُول</p>
+         <p class="text-xs text-gray-500 mt-1">Mas'ul</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Bertanggung jawab, diminta pertanggungjawaban</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">رَعِيَّة</p>
+         <p class="text-xs text-gray-500 mt-1">Ra'iyah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Yang dipimpin, yang diurus</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-purple-700 font-semibold" dir="rtl">أَهْلِهِ</p>
+         <p class="text-xs text-gray-500 mt-1">Ahluhu</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Keluarganya, rumah tangganya</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- BAB 4: Berlaku Adil dan Bersyukur -->
+   <section id="bab4" class="py-16 bg-gradient-to-b from-purple-50 to-amber-50">
+    <div class="max-w-5xl mx-auto px-4">
+     <div class="text-center mb-12"><span class="text-sm font-semibold text-white bg-amber-600 px-4 py-1.5 rounded-full">BAB 4</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-amber-900 mt-4">🙏 Berlaku Adil &amp; Bersyukur</h2>
+      <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Menegakkan keadilan dan mensyukuri nikmat Allah</p>
+     </div><!-- Ayat 1: Al-Maidah 8-10 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-amber-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 font-bold">1</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. Al-Maidah Ayat 8-10</h3>
+        <p class="text-sm text-gray-500">Keadilan Tidak Memandang Bulu</p>
+       </div>
+      </div>
+      <div class="space-y-3 mb-4">
+       <div class="ayat-box rounded-xl p-5 bg-gradient-to-r from-amber-50 to-yellow-50 border-r-4 border-amber-500">
+        <p class="text-xs text-amber-600 font-semibold mb-2">Ayat 8:</p>
+        <p class="font-arabic text-lg md:text-xl text-right leading-loose text-gray-800" dir="rtl">يَا أَيُّهَا ٱلَّذِينَ آمَنُوا كُونُوا قَوَّامِينَ لِلَّهِ شُهَدَاءَ بِٱلْقِسْطِ ۖ وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ ٱعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ ۖ وَٱتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ</p>
+       </div>
+       <div class="ayat-box rounded-xl p-5 bg-gradient-to-r from-amber-50 to-yellow-50 border-r-4 border-amber-500">
+        <p class="text-xs text-amber-600 font-semibold mb-2">Ayat 9:</p>
+        <p class="font-arabic text-lg md:text-xl text-right leading-loose text-gray-800" dir="rtl">وَعَدَ اللَّهُ ٱلَّذِينَ آمَنُوا وَعَمِلُوا ٱلصَّالِحَاتِ ۙ لَهُم مَّغْفِرَةٌ وَأَجْرٌ عَظِيمٌ</p>
+       </div>
+       <div class="ayat-box rounded-xl p-5 bg-gradient-to-r from-amber-50 to-yellow-50 border-r-4 border-amber-500">
+        <p class="text-xs text-amber-600 font-semibold mb-2">Ayat 10:</p>
+        <p class="font-arabic text-lg md:text-xl text-right leading-loose text-gray-800" dir="rtl">وَٱلَّذِينَ كَفَرُوا وَكَذَّبُوا بِآيَاتِنَا أُولَٰئِكَ أَصْحَابُ ٱلْجَحِيمِ</p>
+       </div>
+      </div>
+      <div class="bg-amber-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-amber-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(8)</strong> "Wahai orang-orang yang beriman! Jadilah kamu sebagai penegak keadilan karena Allah, (ketika) menjadi saksi dengan adil. Dan janganlah kebencianmu terhadap suatu kaum mendorong kamu untuk berlaku tidak adil. Berlaku adillah. Karena (adil) itu lebih dekat kepada takwa. Dan bertakwalah kepada Allah, sungguh, Allah Mahateliti terhadap apa yang kamu kerjakan."</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(9)</strong> "Allah telah menjanjikan kepada orang-orang yang beriman dan beramal saleh, (bahwa) mereka akan mendapat ampunan dan pahala yang besar."</p>
+       <p class="text-gray-700 italic text-sm"><strong>(10)</strong> "Dan orang-orang yang kafir dan mendustakan ayat-ayat Kami, mereka itu adalah penghuni neraka."</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun ketika ada sekelompok Muslim yang tidak mau memberikan keadilan kepada orang-orang dari kaum yang mereka benci atau dengan siapa mereka memiliki konflik. Ayat ini dengan tegas melarang hal tersebut dan menegaskan bahwa <strong>keadilan harus ditegakkan untuk semua orang tanpa memandang bulu, termasuk kepada musuh sekalipun</strong>.</p>
+      </div><!-- Mufradat Al-Maidah 8 -->
+      <div class="bg-gradient-to-r from-amber-100 to-orange-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-amber-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">قَوَّامِين</p>
+         <p class="text-xs text-gray-500 mt-1">Qawwamin</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Penegak, yang tegak</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">شُهَدَاءَ</p>
+         <p class="text-xs text-gray-500 mt-1">Syuhadaa'</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Saksi-saksi</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">بِٱلْقِسْطِ</p>
+         <p class="text-xs text-gray-500 mt-1">Bilqisth</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dengan keadilan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">شَنَآن</p>
+         <p class="text-xs text-gray-500 mt-1">Syanan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Benci, permusuhan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">ٱعْدِلُوا</p>
+         <p class="text-xs text-gray-500 mt-1">I'dilu</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Berlaku adil</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">خَبِير</p>
+         <p class="text-xs text-gray-500 mt-1">Khabir</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mahateliti, mengetahui</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Ayat 2: At-Taubah 119 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-orange-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">2</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. At-Taubah Ayat 119</h3>
+        <p class="text-sm text-gray-500">Perintah Bersama Orang Jujur</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4 bg-gradient-to-r from-orange-50 to-red-50 border-r-4 border-orange-500">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">يَا أَيُّهَا ٱلَّذِينَ آمَنُوا ٱتَّقُوا اللَّهَ وَكُونُوا مَعَ ٱلصَّادِقِينَ</p>
+      </div>
+      <div class="bg-orange-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-orange-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Wahai orang-orang yang beriman! Bertakwalah kepada Allah, dan bersamalah kamu dengan orang-orang yang benar (jujur)."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-red-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-red-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun dalam konteks Nabi mengajarkan kepada umat Muslim pentingnya memilih teman dan bergaul dengan orang-orang yang jujur. Pada masa itu, ada orang-orang yang berpura-pura beriman tetapi sebenarnya berbohong. Ayat ini mengajarkan bahwa <strong>bergaul dengan orang-orang yang jujur akan melindungi iman kita dan membimbing kita ke jalan yang benar</strong>.</p>
+      </div><!-- Mufradat At-Taubah 119 -->
+      <div class="bg-gradient-to-r from-orange-100 to-red-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-orange-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-orange-700 font-semibold" dir="rtl">ٱتَّقُوا</p>
+         <p class="text-xs text-gray-500 mt-1">Ittaqu</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Bertakwa, menjaga diri</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-orange-700 font-semibold" dir="rtl">ٱلصَّادِقِين</p>
+         <p class="text-xs text-gray-500 mt-1">As-Shadiqin</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Orang-orang jujur, yang benar</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Ayat 3: An-Nahl 90-92 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-rose-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 font-bold">3</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. An-Nahl Ayat 90-92</h3>
+        <p class="text-sm text-gray-500">Perintah Berbuat Adil dan Ihsan</p>
+       </div>
+      </div>
+      <div class="space-y-3 mb-4">
+       <div class="ayat-box rounded-xl p-5 bg-gradient-to-r from-rose-50 to-pink-50 border-r-4 border-rose-500">
+        <p class="text-xs text-rose-600 font-semibold mb-2">Ayat 90:</p>
+        <p class="font-arabic text-lg md:text-xl text-right leading-loose text-gray-800" dir="rtl">إِنَّ اللَّهَ يَأْمُرُ بِٱلْعَدْلِ وَٱلْإِحْسَانِ وَإِيتَاءِ ذِي ٱلْقُرْبَىٰ وَيَنْهَىٰ عَنِ ٱلْفَحْشَاءِ وَٱلْمُنكَرِ وَٱلْبَغْيِ ۚ يَعِظُكُمْ لَعَلَّكُمْ تَذَكَّرُونَ</p>
+       </div>
+       <div class="ayat-box rounded-xl p-5 bg-gradient-to-r from-rose-50 to-pink-50 border-r-4 border-rose-500">
+        <p class="text-xs text-rose-600 font-semibold mb-2">Ayat 91:</p>
+        <p class="font-arabic text-lg md:text-xl text-right leading-loose text-gray-800" dir="rtl">وَأَوْفُوا بِعَهْدِ اللَّهِ إِذَا عَاهَدتُّمْ وَلَا تَنقُضُوا ٱلْأَيْمَانَ بَعْدَ تَوْكِيدِهَا وَقَدْ جَعَلْتُمُ اللَّهَ عَلَيْكُمْ كَفِيلًا ۚ إِنَّ اللَّهَ يَعْلَمُ مَا تَفْعَلُونَ</p>
+       </div>
+       <div class="ayat-box rounded-xl p-5 bg-gradient-to-r from-rose-50 to-pink-50 border-r-4 border-rose-500">
+        <p class="text-xs text-rose-600 font-semibold mb-2">Ayat 92:</p>
+        <p class="font-arabic text-lg md:text-xl text-right leading-loose text-gray-800" dir="rtl">وَلَا تَكُونُوا كَٱلَّتِي نَقَضَتْ غَزْلَهَا مِن بَعْدِ قُوَّةٍ أَنكَاثًا ۚ تَتَّخِذُونَ أَيْمَانَكُمْ دَخَلًا بَيْنَكُمْ أَن تَكُونَ أُمَّةٌ هِيَ أَرْبَىٰ مِنْ أُمَّةٍ ۚ إِنَّمَا يَبْلُوكُمُ اللَّهُ بِهِ ۚ وَلَيُبَيِّنَنَّ لَكُمْ يَوْمَ ٱلْقِيَامَةِ مَا كُنتُمْ فِيهِ تَخْتَلِفُونَ</p>
+       </div>
+      </div>
+      <div class="bg-rose-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-rose-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(90)</strong> "Sesungguhnya Allah menyuruh (kamu) berlaku adil dan berbuat kebajikan, memberi bantuan kepada kerabat, dan Dia melarang dari perbuatan keji, kemungkaran dan permusuhan. Dia memberi pengajaran kepadamu agar kamu dapat mengambil pelajaran."</p>
+       <p class="text-gray-700 italic text-sm mb-2"><strong>(91)</strong> "Dan tepatilah perjanjian dengan Allah apabila kamu berjanji dan janganlah kamu membatalkan sumpah-sumpah (mu) itu, sesudah meneguhkannya, sedang kamu telah menjadikan Allah sebagai saksimu (terhadap sumpah itu). Sesungguhnya Allah mengetahui apa yang kamu perbuat."</p>
+       <p class="text-gray-700 italic text-sm"><strong>(92)</strong> "Dan janganlah kamu seperti seorang perempuan yang menguraikan benangnya yang sudah dipintal dengan kuat, menjadi cerai berai kembali. Kamu menjadikan sumpah (perjanjian) mu sebagai alat penipu di antaramu, disebabkan adanya satu golongan yang lebih banyak jumlahnya dari golongan lain. Sesungguhnya Allah hanya menguji kamu dengan hal itu. Dan pasti pada hari Kiamat akan dijelaskan-Nya kepadamu apa yang dahulu kamu perselisihkan itu."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-pink-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-pink-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun ketika ada beberapa Muslim yang berjanji untuk sesuatu tetapi kemudian membatalkan janji mereka ketika situasi berubah. Ayat 92 menggunakan perumpamaan wanita yang memuncal benang, membuat sesuatu dengan susah payah, kemudian membuka ulang apa yang sudah selesai - ini menggambarkan tindakan membatalkan janji setelah meneguhkannya. Ayat ini mengajarkan pentingnya <strong>menepati janji dan perjanjian sebagai bentuk kejujuran dan amanah</strong>.</p>
+      </div><!-- Mufradat An-Nahl 90 -->
+      <div class="bg-gradient-to-r from-rose-100 to-pink-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-rose-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلْعَدْل</p>
+         <p class="text-xs text-gray-500 mt-1">Al-'Adl</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Keadilan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلْإِحْسَان</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Ihsan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kebajikan, kebaikan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلْفَحْشَاء</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Fahsha'</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Perbuatan keji, aib</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلْبَغْي</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Baghyi</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Permusuhan, kesalahan</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلأَيْمَان</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Aiman</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Sumpah, janji</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">نَقَضَتْ</p>
+         <p class="text-xs text-gray-500 mt-1">Naqdhat</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Membuka, membatalkan</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Ayat 4: An-Nisa 105 -->
+     <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-l-4 border-red-500">
+      <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 font-bold">4</span>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">QS. An-Nisa Ayat 105</h3>
+        <p class="text-sm text-gray-500">Hukum Berdasarkan Kebenaran</p>
+       </div>
+      </div>
+      <div class="ayat-box rounded-xl p-6 mb-4 bg-gradient-to-r from-red-50 to-rose-50 border-r-4 border-red-500">
+       <p class="font-arabic text-2xl md:text-3xl text-right leading-loose text-gray-800" dir="rtl">إِنَّا أَنزَلْنَا إِلَيْكَ ٱلْكِتَابَ بِٱلْحَقِّ لِتَحْكُمَ بَيْنَ ٱلنَّاسِ بِمَا أَرَاكَ اللَّهُ ۗ وَلَا تَكُن لِّلْخَائِنِينَ خَصِيمًا</p>
+      </div>
+      <div class="bg-red-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-red-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Sesungguhnya Kami telah menurunkan Kitab (Al-Qur'an) kepadamu (Muhammad) membawa kebenaran, agar engkau mengadili antara manusia dengan apa yang telah diajarkan Allah kepadamu, dan janganlah engkau menjadi penentang (orang yang tidak bersalah), karena (membela) orang yang berkhianat."</p>
+      </div><!-- Asbabun Nuzul -->
+      <div class="bg-orange-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-orange-700 mb-2">📜 Asbabun Nuzul (Latar Belakang Turunnya Ayat):</p>
+       <p class="text-gray-700 text-sm leading-relaxed">Ayat ini turun dalam konteks sebuah kasus di mana ada orang yang berkhianat kepada Nabi, tetapi memiliki kerabat yang berpengaruh dan ingin membela orang tersebut. Mereka mendesak Nabi untuk memberikan keputusan yang tidak adil demi kepentingan keluarga mereka. Ayat ini dengan tegas mengajarkan bahwa <strong>keputusan harus berdasarkan kebenaran dari Qur'an dan bukti, bukan atas dasar keinginan keluarga atau kelompok</strong>.</p>
+      </div><!-- Mufradat An-Nisa 105 -->
+      <div class="bg-gradient-to-r from-red-100 to-orange-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-red-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-red-700 font-semibold" dir="rtl">ٱلْكِتَاب</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Kitab</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kitab, Al-Qur'an</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-red-700 font-semibold" dir="rtl">بِٱلْحَقِّ</p>
+         <p class="text-xs text-gray-500 mt-1">Bilhaqq</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dengan kebenaran</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-red-700 font-semibold" dir="rtl">لِتَحْكُم</p>
+         <p class="text-xs text-gray-500 mt-1">Lithakum</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Untuk mengadili</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-red-700 font-semibold" dir="rtl">خَائِنِين</p>
+         <p class="text-xs text-gray-500 mt-1">Khainain</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Pengkhianat</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- HADIS BAB 4A: Muslim & An-Nasa'i 5284 -->
+     <div class="hadis-container rounded-xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-2xl">
+        🎙️
+       </div>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">Hadis Riwayat Muslim &amp; An-Nasa'i No. 5284</h3>
+        <p class="text-sm text-gray-500">Perintah Berperilaku Adil</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-5 mb-4 border-l-4 border-amber-500">
+       <p class="text-xs text-amber-600 font-semibold mb-2">📖 Teks Hadis (dengan Harakat):</p>
+       <p class="font-arabic text-xl md:text-2xl text-right leading-loose text-gray-800" dir="rtl">عَلَيْكُمْ بِٱلْعَدْلِ فَإِنَّ ٱلْعَدْلَ عِندَ اللَّهِ تَعَالَىٰ حَبِيبٌ وَلَوْ قَسَمَتْ حَدًّا أَنْفَقَتْ أَنْفَقُ ٱلْعَادِلُ يَوْمَ ٱلْقِيَامَةِ عَلَىٰ يَمِينِ ٱلرَّحْمَٰنِ</p>
+       <p class="text-xs text-gray-500 mt-2 italic">Riwayat Muslim &amp; An-Nasa'i dari Abu Hurairah</p>
+      </div>
+      <div class="bg-amber-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-amber-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Wajib atas kalian berbuat adil, karena sesungguhnya keadilan di sisi Allah Ta'ala adalah dicintai. Orang-orang yang adil akan bersama dengan Tuhan Yang Maha Pemurah pada hari Kiamat."</p>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">📜 Penjelasan &amp; Konteks Hadis:</p>
+       <p class="text-gray-700 text-sm leading-relaxed mb-3">Hadis ini menekankan pentingnya keadilan dalam kehidupan sehari-hari. <strong>Keadilan adalah salah satu sifat yang paling dicintai oleh Allah</strong>. Hadis ini menunjukkan bahwa orang yang berlaku adil akan mendapatkan kedudukan istimewa di hari Kiamat - yaitu berada di dekat Tuhan Yang Maha Pemurah (Ar-Rahman). Ini adalah jaminan besar dari Nabi bahwa keadilan akan dibalas dengan kedudukan tinggi di surga.</p>
+       <div class="bg-white rounded-lg p-3 border-l-2 border-yellow-600">
+        <p class="text-xs text-gray-600"><strong>📌 Makna Kunci:</strong> Keadilan adalah sifat yang sangat dicintai Allah, dan orang-orang yang adil akan mendapatkan kedudukan istimewa di hari Kiamat.</p>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Aplikasi Praktis:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-amber-600">✓</span> Berlaku <strong>adil di semua situasi</strong>, baik mudah maupun sulit</li>
+        <li class="flex items-start gap-2"><span class="text-amber-600">✓</span> Keadilan membawa <strong>kedudukan istimewa di akhirat</strong></li>
+        <li class="flex items-start gap-2"><span class="text-amber-600">✓</span> Jangan membedakan perlakuan berdasarkan <strong>hubungan personal atau kelompok</strong></li>
+       </ul>
+      </div><!-- Mufradat Muslim 5284 -->
+      <div class="bg-gradient-to-r from-amber-100 to-orange-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-amber-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">عَلَيْكُمْ</p>
+         <p class="text-xs text-gray-500 mt-1">Alaikum</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Atas kalian, wajib bagi kalian</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">حَبِيب</p>
+         <p class="text-xs text-gray-500 mt-1">Habib</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Dicintai, disenangi</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">ٱلْعَادِل</p>
+         <p class="text-xs text-gray-500 mt-1">Al-'Adil</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Orang yang adil</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-amber-700 font-semibold" dir="rtl">ٱلرَّحْمَٰن</p>
+         <p class="text-xs text-gray-500 mt-1">Ar-Rahman</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Yang Maha Pemurah</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- HADIS BAB 4B: Bukhari & Muslim (Kejujuran) -->
+     <div class="hadis-container rounded-xl p-6 md:p-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center text-2xl">
+        🎙️
+       </div>
+       <div>
+        <h3 class="font-bold text-lg text-gray-800">Hadis Riwayat Bukhari &amp; Muslim</h3>
+        <p class="text-sm text-gray-500">Perintah Berperilaku Jujur</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-rose-50 to-pink-50 rounded-xl p-5 mb-4 border-l-4 border-rose-500">
+       <p class="text-xs text-rose-600 font-semibold mb-2">📖 Teks Hadis (dengan Harakat):</p>
+       <p class="font-arabic text-xl md:text-2xl text-right leading-loose text-gray-800" dir="rtl">عَلَيْكُمْ بِٱلصِّدْقِ فَإِنَّ ٱلصِّدْقَ يَهْدِي إِلَى ٱلْبِرِّ وَإِنَّ ٱلْبِرَّ يَهْدِي إِلَى ٱلْجَنَّةِ وَمَا يَزَالُ ٱلرَّجُلُ يَصْدُقُ وَيَتَحَرَّىٰ ٱلصِّدْقَ حَتَّىٰ يُكْتَبَ عِندَ اللَّهِ صِدِّيقًا</p>
+       <p class="text-xs text-gray-500 mt-2 italic">Riwayat Bukhari &amp; Muslim dari Abdullah bin Mas'ud</p>
+      </div>
+      <div class="bg-rose-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-rose-700 mb-2">📖 Terjemah:</p>
+       <p class="text-gray-700 italic">"Wajib atas kalian berbuat jujur, karena kejujuran menunjukkan kepada kebaikan, dan kebaikan menunjukkan kepada surga. Seorang pria terus berbuat jujur dan mencari (menginginkan) kejujuran sampai ia dicatat di sisi Allah sebagai seorang yang jujur (Shiddiq)."</p>
+      </div>
+      <div class="bg-pink-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-pink-700 mb-2">📜 Penjelasan &amp; Konteks Hadis:</p>
+       <p class="text-gray-700 text-sm leading-relaxed mb-3">Hadis ini menunjukkan urutan logis dari kejujuran: <strong>kejujuran → kebaikan → surga</strong>. Nabi mengajarkan bahwa jujur bukan hanya sekadar tidak berbohong, tetapi juga konsistensi dalam berperilaku baik. Jika seseorang terus menerus berbuat jujur dan berusaha keras untuk menjujur, maka ia akan mendapatkan status sangat tinggi di sisi Allah, yaitu sebagai seorang Shiddiq (Siddiq = yang sangat jujur, seperti Abu Bakar As-Siddiq). Ini menunjukkan bahwa kejujuran adalah pintu gerbang menuju seluruh kebaikan dan kesuksesan baik dunia maupun akhirat.</p>
+       <div class="bg-white rounded-lg p-3 border-l-2 border-pink-600">
+        <p class="text-xs text-gray-600"><strong>📌 Makna Kunci:</strong> Kejujuran adalah fondasi dari semua kebaikan dan membawa seseorang menuju kesuksesan dunia dan akhirat. Orang yang konsisten jujur akan dipanggil sebagai Shiddiq oleh Allah.</p>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 mb-4">
+       <p class="text-sm font-semibold text-yellow-700 mb-2">💡 Aplikasi Praktis:</p>
+       <ul class="text-gray-700 text-sm space-y-2">
+        <li class="flex items-start gap-2"><span class="text-rose-600">✓</span> Praktikkan <strong>kejujuran dalam setiap kesempatan</strong>, besar atau kecil</li>
+        <li class="flex items-start gap-2"><span class="text-rose-600">✓</span> Kejujuran membawa <strong>kebaikan dan kesuksesan</strong> dalam hidup</li>
+        <li class="flex items-start gap-2"><span class="text-rose-600">✓</span> Tingkatkan status menjadi <strong>orang jujur yang dipercaya (Shiddiq)</strong></li>
+       </ul>
+      </div><!-- Mufradat Bukhari & Muslim -->
+      <div class="bg-gradient-to-r from-rose-100 to-pink-100 rounded-xl p-5">
+       <p class="text-sm font-bold text-rose-800 mb-3">📚 Mufradat (Kosakata Penting):</p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلصِّدْق</p>
+         <p class="text-xs text-gray-500 mt-1">As-Sidq</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kejujuran, kebenaran</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">يَهْدِي</p>
+         <p class="text-xs text-gray-500 mt-1">Yahdi</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Menunjukkan, membimbing</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلْبِرّ</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Birr</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Kebaikan, kebaktian</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">ٱلْجَنَّة</p>
+         <p class="text-xs text-gray-500 mt-1">Al-Jannah</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Surga</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">يَتَحَرَّىٰ</p>
+         <p class="text-xs text-gray-500 mt-1">Yataharra</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Mencari, berusaha keras</p>
+        </div>
+        <div class="bg-white rounded-lg p-3">
+         <p class="font-arabic text-lg text-right text-rose-700 font-semibold" dir="rtl">صِدِّيقًا</p>
+         <p class="text-xs text-gray-500 mt-1">Siddiqan</p>
+         <p class="text-sm text-gray-700"><strong>Arti:</strong> Jujur/yang sangat jujur</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div>
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc895bff08d40b3',t:'MTc3MDg2MjU5Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
